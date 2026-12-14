@@ -1,3 +1,8 @@
+import os
+here = os.path.dirname(os.path.abspath(__file__))
+data = lambda n: os.path.join(here, "data", n)
+out = lambda n: os.path.join(here, "figures", n)
+
 import csv
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,8 +20,8 @@ def load(fn):
     fr = np.array(sorted(fp))
     return fr / 1e6, np.array([np.mean(fp[f]) for f in fr])
 
-f_lo, p_lo = load('survey_g0.csv')
-f_hi, p_hi = load('survey_g49.csv')
+f_lo, p_lo = load(data('survey_g0.csv'))
+f_hi, p_hi = load(data('survey_g49.csv'))
 
 n = min(len(f_lo), len(f_hi))
 f, p_lo, p_hi = f_lo[:n], p_lo[:n], p_hi[:n]
@@ -46,7 +51,7 @@ ax[1].set_title('Deviation from linear - excursions indicate nonlinearity')
 ax[1].grid(alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('gain_comparison.png', dpi=150)
+plt.savefig(out('gain_0_vs_49.png'), dpi=150)
 
 print(f'noise floor   g0: {np.median(p_lo):6.1f} dB    g49: {np.median(p_hi):6.1f} dB')
 print(f'actual gain delta: {np.median(p_hi) - np.median(p_lo):.1f} dB  (nominal 49)')

@@ -1,9 +1,14 @@
+import os
+here = os.path.dirname(os.path.abspath(__file__))
+data = lambda n: os.path.join(here, "data", n)
+out = lambda n: os.path.join(here, "figures", n)
+
 import csv, sys
 import numpy as np
 import matplotlib.pyplot as plt
 from collections import defaultdict
 
-fn = sys.argv[1] if len(sys.argv) > 1 else 'quick.csv'
+fn = sys.argv[1] if len(sys.argv) > 1 else data('quick.csv')
 
 # accumulate all power readings per frequency
 freq_power = defaultdict(list)
@@ -47,7 +52,7 @@ ax.set_xlabel('Frequency (MHz)'); ax.set_ylabel('Power (dB)')
 ax.set_title('RF environment survey — Nooelec NESDR SMArt v5, gain 29.7 dB')
 ax.legend(); ax.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig('survey.png', dpi=150)
+plt.savefig(out('survey.png'), dpi=150)
 print(f'saved survey.png  |  median floor: {noise:.1f} dB')
 
 # report the strongest peaks

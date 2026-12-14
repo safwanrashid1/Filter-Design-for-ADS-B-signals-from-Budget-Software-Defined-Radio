@@ -1,0 +1,25 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.6*%
+%TF.CreationDate,2026-11-08T21:19:58-08:00*%
+%TF.ProjectId,ADS-B Chebyshev BP V1,4144532d-4220-4436-9865-627973686576,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.6) date 2026-11-08 21:19:58*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%ADD10R,5.080000X1.500000*%
+G04 APERTURE END LIST*
+D10*
+%TO.C,J2*%
+X186960000Y-42517000D03*
+X186960000Y-51017000D03*
+%TD*%
+%TO.C,J1*%
+X22040000Y-32483000D03*
+X22040000Y-23983000D03*
+%TD*%
+M02*

@@ -1,1 +1,0 @@
-BASELINE MEASUREMENT CONDITIONS Date/time start: Duration: 1 hour Software: dump1090 (antirez original) Gain: 49.6 dB Frequency: 1090 MHz (default) Antenna type: just rtlsdr included Whip length (cm): Position: 270degrees  Orientation: 30 Degrees up Cable/adapter: radio wire i forgot what called Weather: clear Obstructions / clear sky direction: Notes: no notes as yet

@@ -1,3 +1,8 @@
+import os
+here = os.path.dirname(os.path.abspath(__file__))
+data = lambda n: os.path.join(here, "data", n)
+out = lambda n: os.path.join(here, "figures", n)
+
 import csv
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,8 +20,8 @@ def load(fn):
     fr = np.array(sorted(fp))
     return fr / 1e6, np.array([np.mean(fp[f]) for f in fr])
 
-f_a, p_a = load('survey_g25.csv')   # 25 dB
-f_b, p_b = load('survey_g49b.csv')  # 49 dB
+f_a, p_a = load(data('survey_g25.csv'))   # 25 dB
+f_b, p_b = load(data('survey_g49b.csv'))  # 49 dB
 
 n = min(len(f_a), len(f_b))
 f, p_a, p_b = f_a[:n], p_a[:n], p_b[:n]
@@ -62,7 +67,7 @@ ax[2].set_title('Residual after removing gain curve - THIS is the nonlinearity t
 ax[2].grid(alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('gain_comparison2.png', dpi=150)
+plt.savefig(out('gain_25_vs_49.png'), dpi=150)
 
 print(f'noise floor  g25: {np.median(p_a):6.1f}   g49: {np.median(p_b):6.1f}')
 print(f'median gain delta: {np.median(raw_delta):.1f} dB  (nominal 24)')

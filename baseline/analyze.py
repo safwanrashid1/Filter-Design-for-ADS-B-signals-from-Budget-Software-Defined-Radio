@@ -1,7 +1,8 @@
+import os
 import sys
 from collections import Counter
 
-fn = sys.argv[1] if len(sys.argv) > 1 else 'baseline_g49.log'
+fn = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'baseline_g49.log')
 msgs, icaos, df_counts, lengths = 0, Counter(), Counter(), Counter()
 
 for line in open(fn):
